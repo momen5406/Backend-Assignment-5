@@ -1,0 +1,89 @@
+------------------ Question 1 ------------------
+CREATE DATABASE retail_store_assignment5
+
+CREATE TABLE Suppliers (
+  supplierID int NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  supplierName varchar(50),
+  contactNumber varchar(50)
+)
+
+CREATE TABLE Products (
+  productID int NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  productName varchar(50),
+  price float(24),
+  stockQuantity int,
+  supplierID int,
+  CONSTRAINT FK_supplierID FOREIGN KEY (supplierId) REFERENCES Suppliers(supplierID)
+)
+
+CREATE TABLE Sales (
+  saleID int NOT NULL PRIMARY KEY AUTO_INCREMENT,
+  productID int,
+  quantitySold int,
+  saleDate date,
+  CONSTRAINT FK_productID FOREIGN KEY (productID) REFERENCES Products(productID)
+)
+
+------------------ Question 2 ------------------
+ALTER TABLE products
+ADD category varchar(50)
+
+------------------ Question 3 ------------------
+ALTER TABLE products
+DROP COLUMN category
+
+------------------ Question 4 ------------------
+ALTER TABLE suppliers
+MODIFY COLUMN contactNumber varchar(15);
+
+------------------ Question 5 ------------------
+ALTER TABLE products
+MODIFY COLUMN productName varchar(50) NOT NULL;
+
+------------------ Question 6 ------------------
+INSERT INTO suppliers
+VALUES (null, "FreshFoods", "01001234567")
+
+INSERT INTO products
+VALUES (null, "Milk", 15.00, 50, 1),
+		   (null, "Bread", 10.00, 30, 1),
+       (null, "Eggs", 20.00, 40, 1)
+
+INSERT INTO sales
+VALUES (null, 1, 2, '2025-05-20')
+
+------------------ Question 7 ------------------
+UPDATE products
+SET stockQuantity=25.0 WHERE productID=2
+
+------------------ Question 8 ------------------
+DELETE FROM products where productName="Eggs"
+
+------------------ Question 9 ------------------
+SELECT productName, quantitySold
+FROM products
+JOIN sales on products.productID=sales.productID
+
+------------------ Question 10 ------------------
+SELECT productName, stockQuantity
+FROM products
+LIMIT 1
+
+------------------ Question 11 ------------------
+SELECT * FROM suppliers WHERE supplierName LIKE 'F%'
+
+------------------ Question 12 ------------------
+SELECT *
+FROM products
+JOIN sales
+ON products.productID=sales.productID
+
+------------------ Question 13 ------------------
+SELECT products.productName, sales.saleDate
+FROM products
+JOIN sales
+ON products.productID=sales.productID
+
+------------------ Question 14 ------------------
+------------------ Question 15 ------------------
+------------------ Question 16 ------------------
